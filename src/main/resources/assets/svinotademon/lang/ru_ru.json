@@ -5,5 +5,14 @@
 	"dialogue.svinotademon.kumasik.1": "Кумасик: Я Кумасик. Идём забивать свинью. Что может пойти не так?",
 	"dialogue.svinotademon.kumasik.2": "Кумасик: Не стой над душой. Я вижу, что ты сидишь за компьютером.",
 	"dialogue.svinotademon.kumasik.3": "Кумасик: Не теряй мангал, горилку и Капу. Потом объясню.",
-	"dialogue.svinotademon.kumasik.4": "Кумасик: Опять кликаешь? Реплики у меня не бесконечные, %1$s."
+	"dialogue.svinotademon.kumasik.4": "Кумасик: Опять кликаешь? Реплики у меня не бесконечные, %1$s.",
+	"entity.svinotademon.mangal": "Мангал",
+	"entity.svinotademon.kapa": "Капа",
+	"item.svinotademon.matches": "Спички",
+	"key.category.svinotademon.items": "The Svinota Demon",
+	"key.svinotademon.mangal": "Поставить/убрать мангал",
+	"key.svinotademon.matches": "Достать/убрать спички",
+	"key.svinotademon.kapa": "Поставить/убрать Капу",
+	"message.svinotademon.no_room": "Тут не поставить",
+	"message.svinotademon.inventory_full": "Инвентарь полон: освободи ячейку"
 }

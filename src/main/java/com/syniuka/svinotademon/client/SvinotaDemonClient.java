@@ -8,5 +8,8 @@ public class SvinotaDemonClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		EntityRenderers.register(ModContent.KUMASIK, KumasikRenderer::new);
+		EntityRenderers.register(ModContent.MANGAL, context -> new LightableRenderer(context, "mangal"));
+		EntityRenderers.register(ModContent.KAPA, context -> new LightableRenderer(context, "kapa"));
+		ItemButtons.register();
 	}
 }

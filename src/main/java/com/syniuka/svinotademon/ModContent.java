@@ -1,6 +1,7 @@
 package com.syniuka.svinotademon;
 
 import com.syniuka.svinotademon.entity.KumasikEntity;
+import com.syniuka.svinotademon.entity.LightableEntity;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -29,6 +30,20 @@ public final class ModContent {
 	public static final Item KUMASIK_SPAWN_EGG = Registry.register(
 			BuiltInRegistries.ITEM, KUMASIK_EGG_KEY,
 			new SpawnEggItem(new Item.Properties().spawnEgg(KUMASIK).setId(KUMASIK_EGG_KEY)));
+
+	public static final EntityType<LightableEntity> MANGAL = lightable("mangal", 1.0F, 0.8F);
+	public static final EntityType<LightableEntity> KAPA = lightable("kapa", 1.0F, 1.3F);
+
+	private static final ResourceKey<Item> MATCHES_KEY = ResourceKey.create(Registries.ITEM, id("matches"));
+	public static final Item MATCHES = Registry.register(BuiltInRegistries.ITEM, MATCHES_KEY,
+			new Item(new Item.Properties().stacksTo(1).setId(MATCHES_KEY)));
+
+	private static EntityType<LightableEntity> lightable(String name, float width, float height) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(name));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+				EntityType.Builder.<LightableEntity>of(LightableEntity::new, MobCategory.MISC)
+						.sized(width, height).build(key));
+	}
 
 	public static final SoundEvent[] KUMASIK_LINES = new SoundEvent[5];
 

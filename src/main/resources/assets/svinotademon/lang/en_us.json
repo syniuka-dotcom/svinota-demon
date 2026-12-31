@@ -5,5 +5,14 @@
 	"dialogue.svinotademon.kumasik.1": "Kumasik: I'm Kumasik. Let's butcher a pig. What could go wrong?",
 	"dialogue.svinotademon.kumasik.2": "Kumasik: Stop hovering. I can see you at your computer.",
 	"dialogue.svinotademon.kumasik.3": "Kumasik: Don't lose the grill, the horilka or Kapa. Later.",
-	"dialogue.svinotademon.kumasik.4": "Kumasik: Clicking again? My lines aren't endless, %1$s."
+	"dialogue.svinotademon.kumasik.4": "Kumasik: Clicking again? My lines aren't endless, %1$s.",
+	"entity.svinotademon.mangal": "Grill",
+	"entity.svinotademon.kapa": "Kapa",
+	"item.svinotademon.matches": "Matches",
+	"key.category.svinotademon.items": "The Svinota Demon",
+	"key.svinotademon.mangal": "Place/remove grill",
+	"key.svinotademon.matches": "Take/put away matches",
+	"key.svinotademon.kapa": "Place/remove Kapa",
+	"message.svinotademon.no_room": "No room here",
+	"message.svinotademon.inventory_full": "Inventory full: free a slot"
 }
