@@ -4,10 +4,17 @@
 	"version": "${version}",
 	"name": "The Svinota Demon",
 	"description": "Шуточный хоррор про демоническую свинью.",
-	"authors": ["syniuka-dotcom"],
+	"authors": [
+		"syniuka-dotcom"
+	],
 	"environment": "*",
 	"entrypoints": {
-		"main": ["com.syniuka.svinotademon.SvinotaDemon"]
+		"main": [
+			"com.syniuka.svinotademon.SvinotaDemon"
+		],
+		"client": [
+			"com.syniuka.svinotademon.client.SvinotaDemonClient"
+		]
 	},
 	"depends": {
 		"fabricloader": ">=0.19.2",

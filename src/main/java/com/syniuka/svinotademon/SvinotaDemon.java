@@ -12,6 +12,7 @@ public class SvinotaDemon implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModContent.register();
 		LOGGER.info("The Svinota Demon loaded");
 
 		// Проверка этапа 1: сообщение в чат при входе в мир.
