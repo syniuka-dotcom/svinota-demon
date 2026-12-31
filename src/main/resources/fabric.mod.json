@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "svinotademon",
+	"version": "${version}",
+	"name": "The Svinota Demon",
+	"description": "Шуточный хоррор про демоническую свинью.",
+	"authors": ["syniuka-dotcom"],
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.syniuka.svinotademon.SvinotaDemon"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
