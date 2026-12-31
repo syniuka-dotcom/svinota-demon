@@ -1,9 +1,9 @@
 {
 	"entity.svinotademon.kumasik": "Kumasik",
 	"item.svinotademon.kumasik_spawn_egg": "Kumasik Spawn Egg",
-	"dialogue.svinotademon.kumasik.0": "<Kumasik> Hey, %1$s. Yes, you, not the guy you're controlling.",
-	"dialogue.svinotademon.kumasik.1": "<Kumasik> I'm Kumasik. Today we're going to butcher a pig. What could go wrong?",
-	"dialogue.svinotademon.kumasik.2": "<Kumasik> Stop hovering. I can see you sitting at your computer.",
-	"dialogue.svinotademon.kumasik.3": "<Kumasik> Don't lose the grill, the horilka or Kapa. I'll explain later.",
-	"dialogue.svinotademon.kumasik.4": "<Kumasik> Clicking again? I don't have endless lines, %1$s."
+	"dialogue.svinotademon.kumasik.0": "Kumasik: Hey, %1$s! Yes, you, not the guy on screen.",
+	"dialogue.svinotademon.kumasik.1": "Kumasik: I'm Kumasik. Let's butcher a pig. What could go wrong?",
+	"dialogue.svinotademon.kumasik.2": "Kumasik: Stop hovering. I can see you at your computer.",
+	"dialogue.svinotademon.kumasik.3": "Kumasik: Don't lose the grill, the horilka or Kapa. Later.",
+	"dialogue.svinotademon.kumasik.4": "Kumasik: Clicking again? My lines aren't endless, %1$s."
 }

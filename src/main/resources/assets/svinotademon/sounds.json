@@ -1,0 +1,27 @@
+{
+	"kumasik.line0": {
+		"sounds": [
+			"svinotademon:kumasik/0"
+		]
+	},
+	"kumasik.line1": {
+		"sounds": [
+			"svinotademon:kumasik/1"
+		]
+	},
+	"kumasik.line2": {
+		"sounds": [
+			"svinotademon:kumasik/2"
+		]
+	},
+	"kumasik.line3": {
+		"sounds": [
+			"svinotademon:kumasik/3"
+		]
+	},
+	"kumasik.line4": {
+		"sounds": [
+			"svinotademon:kumasik/4"
+		]
+	}
+}

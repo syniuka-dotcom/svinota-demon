@@ -1,9 +1,9 @@
 {
 	"entity.svinotademon.kumasik": "Кумасик",
 	"item.svinotademon.kumasik_spawn_egg": "Яйцо призыва Кумасика",
-	"dialogue.svinotademon.kumasik.0": "<Кумасик> Здарова, %1$s. Да, я тебе, а не тому мужику, которым ты управляешь.",
-	"dialogue.svinotademon.kumasik.1": "<Кумасик> Я Кумасик. Сегодня идём забивать свинью. Что может пойти не так?",
-	"dialogue.svinotademon.kumasik.2": "<Кумасик> Не стой над душой. Я вижу, что ты там сидишь за компьютером.",
-	"dialogue.svinotademon.kumasik.3": "<Кумасик> Мангал и горилку не теряй. И Капу. Потом объясню, хотя ты уже прочитал концепт.",
-	"dialogue.svinotademon.kumasik.4": "<Кумасик> Опять кликаешь? Реплики у меня не бесконечные, %1$s."
+	"dialogue.svinotademon.kumasik.0": "Кумасик: Здарова, %1$s! Да, я тебе, а не мужику на экране.",
+	"dialogue.svinotademon.kumasik.1": "Кумасик: Я Кумасик. Идём забивать свинью. Что может пойти не так?",
+	"dialogue.svinotademon.kumasik.2": "Кумасик: Не стой над душой. Я вижу, что ты сидишь за компьютером.",
+	"dialogue.svinotademon.kumasik.3": "Кумасик: Не теряй мангал, горилку и Капу. Потом объясню.",
+	"dialogue.svinotademon.kumasik.4": "Кумасик: Опять кликаешь? Реплики у меня не бесконечные, %1$s."
 }

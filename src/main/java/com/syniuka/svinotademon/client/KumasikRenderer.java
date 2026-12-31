@@ -36,7 +36,41 @@ public class KumasikRenderer extends EntityRenderer<KumasikEntity, KumasikRender
 		state.bodyRot = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
 		state.yRot = Mth.wrapDegrees(Mth.rotLerp(partialTick, entity.yHeadRotO, entity.yHeadRot) - state.bodyRot);
 		state.xRot = entity.getXRot(partialTick);
+		state.walkAnimationPos = entity.walkAnimation.position(partialTick);
+		state.walkAnimationSpeed = entity.walkAnimation.speed(partialTick);
+		state.talking = entity.getTalkTicks() > 0;
 		state.hasRedOverlay = entity.hurtTime > 0 || entity.deathTime > 0;
+	}
+
+	/** Поворачивает часть тела вокруг её сустава. Углы в градусах. */
+	private static void animate(String part, KumasikRenderState state, PoseStack poseStack) {
+		float time = state.ageInTicks;
+		float breath = Mth.sin(time * 0.08F);
+		float walk = Mth.cos(state.walkAnimationPos * 0.6662F) * Math.min(state.walkAnimationSpeed, 1.0F) * 40.0F;
+		float talk = state.talking ? 1.0F : 0.0F;
+
+		switch (part) {
+			case "head" -> {
+				float nod = talk * Mth.sin(time * 0.7F) * 5.0F;
+				rotate(poseStack, 0.0F, NECK_HEIGHT + breath * 0.006F, 0.0F, state.xRot + nod, -state.yRot, 0.0F);
+			}
+			case "arm_left" -> rotate(poseStack, 0.22F, 1.38F, 0.0F,
+					-walk - talk * (8.0F + Mth.sin(time * 0.23F) * 6.0F), 0.0F, breath * 2.0F);
+			// Правой рукой жестикулирует, когда говорит.
+			case "arm_right" -> rotate(poseStack, -0.22F, 1.38F, 0.0F,
+					walk - talk * (45.0F + Mth.sin(time * 0.35F) * 18.0F), 0.0F, -breath * 2.0F);
+			case "leg_left" -> rotate(poseStack, 0.12F, 0.86F, 0.0F, walk, 0.0F, 0.0F);
+			case "leg_right" -> rotate(poseStack, -0.12F, 0.86F, 0.0F, -walk, 0.0F, 0.0F);
+			default -> poseStack.translate(0.0F, breath * 0.004F, 0.0F);
+		}
+	}
+
+	private static void rotate(PoseStack poseStack, float x, float y, float z, float xDeg, float yDeg, float zDeg) {
+		poseStack.translate(x, y, z);
+		poseStack.mulPose(Axis.ZP.rotationDegrees(zDeg));
+		poseStack.mulPose(Axis.YP.rotationDegrees(yDeg));
+		poseStack.mulPose(Axis.XP.rotationDegrees(xDeg));
+		poseStack.translate(-x, -y, -z);
 	}
 
 	@Override
@@ -49,12 +83,7 @@ public class KumasikRenderer extends EntityRenderer<KumasikEntity, KumasikRender
 		poseStack.mulPose(Axis.YP.rotationDegrees(-state.bodyRot));
 		for (String part : model.partNames()) {
 			poseStack.pushPose();
-			if (part.equals("head")) {
-				poseStack.translate(0.0F, NECK_HEIGHT, 0.0F);
-				poseStack.mulPose(Axis.YP.rotationDegrees(-state.yRot));
-				poseStack.mulPose(Axis.XP.rotationDegrees(state.xRot));
-				poseStack.translate(0.0F, -NECK_HEIGHT, 0.0F);
-			}
+			animate(part, state, poseStack);
 			collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TEXTURE),
 					(pose, consumer) -> model.render(part, pose, consumer, light, overlay));
 			poseStack.popPose();

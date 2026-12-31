@@ -8,6 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
@@ -28,6 +29,16 @@ public final class ModContent {
 	public static final Item KUMASIK_SPAWN_EGG = Registry.register(
 			BuiltInRegistries.ITEM, KUMASIK_EGG_KEY,
 			new SpawnEggItem(new Item.Properties().spawnEgg(KUMASIK).setId(KUMASIK_EGG_KEY)));
+
+	public static final SoundEvent[] KUMASIK_LINES = new SoundEvent[5];
+
+	static {
+		for (int i = 0; i < KUMASIK_LINES.length; i++) {
+			Identifier sound = id("kumasik.line" + i);
+			KUMASIK_LINES[i] = Registry.register(BuiltInRegistries.SOUND_EVENT, sound,
+					SoundEvent.createVariableRangeEvent(sound));
+		}
+	}
 
 	private static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(SvinotaDemon.MOD_ID, path);
