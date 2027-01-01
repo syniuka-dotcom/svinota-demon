@@ -2,6 +2,15 @@ package com.syniuka.svinotademon;
 
 import com.syniuka.svinotademon.entity.KumasikEntity;
 import com.syniuka.svinotademon.entity.LightableEntity;
+import com.syniuka.svinotademon.entity.BenchEntity;
+import com.syniuka.svinotademon.entity.BusStopEntity;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import com.syniuka.svinotademon.entity.DisketychEntity;
 import com.syniuka.svinotademon.entity.DriverEntity;
 import com.syniuka.svinotademon.entity.KabanchikEntity;
@@ -90,6 +99,27 @@ public final class ModContent {
 				new SpawnEggItem(new Item.Properties().spawnEgg(type).setId(key)));
 	}
 
+	public static final EntityType<BusStopEntity> BUS_STOP = prop("bus_stop", BusStopEntity::new, 6.0F, 3.4F);
+	public static final EntityType<BenchEntity> BENCH = prop("bench", BenchEntity::new, 1.4F, 0.6F);
+
+	private static final ResourceKey<Item> SHAMPUR_KEY = ResourceKey.create(Registries.ITEM, id("shampur"));
+	public static final Item SHAMPUR = Registry.register(BuiltInRegistries.ITEM, SHAMPUR_KEY,
+			new ShampurItem(new Item.Properties().sword(ToolMaterial.IRON, 3.0F, -2.4F).setId(SHAMPUR_KEY)));
+
+	private static final ResourceKey<Block> WHEAT_KEY = ResourceKey.create(Registries.BLOCK, id("tall_wheat"));
+	public static final Block TALL_WHEAT = Registry.register(BuiltInRegistries.BLOCK, WHEAT_KEY,
+			new DoublePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS).setId(WHEAT_KEY)));
+	private static final ResourceKey<Item> WHEAT_ITEM_KEY = ResourceKey.create(Registries.ITEM, id("tall_wheat"));
+	public static final BlockItem TALL_WHEAT_ITEM = Registry.register(BuiltInRegistries.ITEM, WHEAT_ITEM_KEY,
+			new DoubleHighBlockItem(TALL_WHEAT, new Item.Properties().useBlockDescriptionPrefix().setId(WHEAT_ITEM_KEY)));
+
+	private static <T extends net.minecraft.world.entity.Entity> EntityType<T> prop(String name,
+			EntityType.EntityFactory<T> factory, float width, float height) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(name));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+				EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).build(key));
+	}
+
 	public static final SoundEvent[] KUMASIK_LINES = new SoundEvent[5];
 
 	static {
@@ -105,6 +135,10 @@ public final class ModContent {
 	}
 
 	public static void register() {
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
+				.register(entries -> entries.accept(SHAMPUR));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS)
+				.register(entries -> entries.accept(TALL_WHEAT_ITEM));
 		FabricDefaultAttributeRegistry.register(KUMASIK, Mob.createMobAttributes());
 		FabricDefaultAttributeRegistry.register(DISKETYCH, Mob.createMobAttributes());
 		FabricDefaultAttributeRegistry.register(KABANCHIK,

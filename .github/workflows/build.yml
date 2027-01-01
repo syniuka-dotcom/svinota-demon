@@ -23,6 +23,20 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      - name: smoke test (start a server, find the biome and the bus stop)
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          printf 'level-seed=300\nonline-mode=false\n' > run/server.properties
+          (for i in $(seq 120); do grep -q 'Done (' server.log 2>/dev/null && break; sleep 3; done
+           echo "locate biome svinotademon:fields"; sleep 30
+           echo "locate structure svinotademon:bus_stop"; sleep 60
+           echo "forceload add -16 -16 16 16"
+           for e in kumasik disketych kabanchik driver mangal kapa bus_stop bench; do echo "summon svinotademon:$e 0 120 0"; done
+           sleep 20; echo stop) | timeout 900 ./gradlew runServer --console=plain 2>&1 | tee server.log
+          grep -E "The nearest|Could not find" server.log
+          grep -q "Done (" server.log
+          ! grep -qE "Mixin apply failed|Exception in server tick|Failed to load registries|Encountered an unexpected exception" server.log
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:

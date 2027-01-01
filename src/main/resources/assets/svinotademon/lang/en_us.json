@@ -32,5 +32,10 @@
 	"item.svinotademon.kabanchik_spawn_egg": "Kabanchik Spawn Egg",
 	"item.svinotademon.driver_spawn_egg": "Tractor Driver Spawn Egg",
 	"item.svinotademon.kobanchik_disc": "Music Disc",
-	"jukebox_song.svinotademon.kobanchik": "Kobanchik"
+	"jukebox_song.svinotademon.kobanchik": "Kobanchik",
+	"biome.svinotademon.fields": "Fields",
+	"block.svinotademon.tall_wheat": "Tall Wheat",
+	"item.svinotademon.shampur": "Skewer",
+	"entity.svinotademon.bus_stop": "Bus Stop",
+	"entity.svinotademon.bench": "Bench"
 }

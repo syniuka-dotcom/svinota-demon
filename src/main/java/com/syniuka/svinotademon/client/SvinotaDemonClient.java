@@ -14,6 +14,8 @@ public class SvinotaDemonClient implements ClientModInitializer {
 		EntityRenderers.register(ModContent.KABANCHIK, KabanchikRenderer::new);
 		EntityRenderers.register(ModContent.DRIVER, DriverRenderer::new);
 		EntityRenderers.register(ModContent.TRACTOR, TractorRenderer::new);
+		EntityRenderers.register(ModContent.BUS_STOP, context -> new StaticModelRenderer<>(context, "bus_stop"));
+		EntityRenderers.register(ModContent.BENCH, context -> new StaticModelRenderer<>(context, null));
 		ItemButtons.register();
 	}
 }

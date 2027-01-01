@@ -26,6 +26,8 @@ public class DriverEntity extends NpcEntity {
 	private int sceneTicks = 0;
 	private TractorEntity tractor;
 	private ServerPlayer target;
+	/** Куда ехать к остановке; null значит «к игроку, чтобы посмеяться». */
+	private Vec3 busStop;
 
 	public DriverEntity(EntityType<? extends DriverEntity> type, Level level) {
 		super(type, level);
@@ -59,11 +61,28 @@ public class DriverEntity extends NpcEntity {
 		if (getAction() != 0) {
 			return;
 		}
-		target = player;
+		busStop = null;
 		Vec3 forward = Vec3.directionFromRotation(0.0F, player.getYRot());
-		Vec3 start = onGround(player.position().add(forward.scale(20.0)), player.getY());
+		drive(player, player.position().add(forward.scale(20.0)), player.getYRot() + 180.0F);
+	}
+
+	/** Игрок долго сидит на остановке: приезжаем по дороге. */
+	public void startVisit(ServerPlayer player, Vec3 from, Vec3 stop) {
+		if (getAction() != 0) {
+			return;
+		}
+		busStop = stop;
+		drive(player, from, 90.0F);
+	}
+
+	private void drive(ServerPlayer player, Vec3 from, float yaw) {
+		if (tractor != null) {
+			tractor.discard();
+		}
+		target = player;
+		Vec3 start = onGround(from, player.getY());
 		tractor = new TractorEntity(ModContent.TRACTOR, level());
-		tractor.snapTo(start.x, start.y, start.z, player.getYRot() + 180.0F, 0.0F);
+		tractor.snapTo(start.x, start.y, start.z, yaw, 0.0F);
 		level().addFreshEntity(tractor);
 		sceneTicks = 0;
 		setAction(RIDING);
@@ -95,6 +114,10 @@ public class DriverEntity extends NpcEntity {
 			return;
 		}
 		if (getAction() == 0) {
+			// Припаркованный у остановки трактор не исчезает, пока тракторист рядом.
+			if (tractor != null) {
+				tractor.keepAlive();
+			}
 			if (--nagCooldown <= 0) {
 				Player near = level().getNearestPlayer(this, 8.0);
 				if (near instanceof ServerPlayer player && !isSpeaking()) {
@@ -122,8 +145,9 @@ public class DriverEntity extends NpcEntity {
 				endScene();
 				return;
 			}
-			Vec3 to = target.position().subtract(tractor.position()).multiply(1.0, 0.0, 1.0);
-			if (to.length() > 5.0 && sceneTicks < 200) {
+			Vec3 goal = busStop != null ? busStop : target.position();
+			Vec3 to = goal.subtract(tractor.position()).multiply(1.0, 0.0, 1.0);
+			if (to.length() > (busStop != null ? 0.5 : 5.0) && sceneTicks < 200) {
 				Vec3 step = to.normalize().scale(0.25);
 				Vec3 next = onGround(tractor.position().add(step), tractor.getY());
 				float yaw = (float) (Math.toDegrees(Math.atan2(step.z, step.x)) - 90.0);
@@ -141,6 +165,12 @@ public class DriverEntity extends NpcEntity {
 				Vec3 exit = onGround(tractor.position().add(side), tractor.getY());
 				setPos(exit.x, exit.y, exit.z);
 				face(target.position());
+				if (busStop != null) {
+					// Приехал в гости: заводит своё «скажи триста».
+					setAction(0);
+					nag(target);
+					return;
+				}
 				setAction(LAUGHING);
 				say(target, "driver", LAUGH_LINE, Voices.DRIVER[LAUGH_LINE]);
 				sceneTicks = 0;

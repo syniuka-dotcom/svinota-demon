@@ -1,6 +1,7 @@
 package com.syniuka.svinotademon;
 
 import com.syniuka.svinotademon.entity.DriverEntity;
+import com.syniuka.svinotademon.world.WorldContent;
 import java.util.Comparator;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
@@ -17,6 +18,7 @@ public class SvinotaDemon implements ModInitializer {
 	public void onInitialize() {
 		ModContent.register();
 		Summoning.register();
+		WorldContent.register();
 
 		// «300» в чате зовёт ближайшего тракториста.
 		ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {

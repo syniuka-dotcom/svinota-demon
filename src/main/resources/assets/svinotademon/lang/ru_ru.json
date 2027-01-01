@@ -32,5 +32,10 @@
 	"item.svinotademon.kabanchik_spawn_egg": "Яйцо призыва Кабанчика",
 	"item.svinotademon.driver_spawn_egg": "Яйцо призыва Тракториста",
 	"item.svinotademon.kobanchik_disc": "Пластинка",
-	"jukebox_song.svinotademon.kobanchik": "Кобанчик"
+	"jukebox_song.svinotademon.kobanchik": "Кобанчик",
+	"biome.svinotademon.fields": "Поля",
+	"block.svinotademon.tall_wheat": "Высокая пшеница",
+	"item.svinotademon.shampur": "Шампур",
+	"entity.svinotademon.bus_stop": "Автобусная остановка",
+	"entity.svinotademon.bench": "Лавочка"
 }
