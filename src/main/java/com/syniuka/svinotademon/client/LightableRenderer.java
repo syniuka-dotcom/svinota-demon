@@ -19,11 +19,13 @@ public class LightableRenderer extends EntityRenderer<LightableEntity, Lightable
 	private static final int FULL_BRIGHT = 0xF000F0;
 
 	private final TriangleModel model;
+	private final float scale;
 
-	public LightableRenderer(EntityRendererProvider.Context context, String name) {
+	public LightableRenderer(EntityRendererProvider.Context context, String name, float scale) {
 		super(context);
 		model = TriangleModel.load("/assets/svinotademon/models/" + name + ".tris");
-		shadowRadius = 0.5F;
+		this.scale = scale;
+		shadowRadius = scale * 0.5F;
 	}
 
 	@Override
@@ -38,23 +40,50 @@ public class LightableRenderer extends EntityRenderer<LightableEntity, Lightable
 		state.lit = entity.isLit();
 	}
 
+	private static void animate(String part, float time, PoseStack poseStack) {
+		switch (part) {
+			case "fire" -> {
+				float flicker = 1.0F + Mth.sin(time * 0.9F) * 0.08F;
+				poseStack.scale(1.0F, flicker, 1.0F);
+			}
+			// Куб Капы кипит и трясётся.
+			case "pot" -> shake(time, poseStack);
+			case "needle" -> {
+				shake(time, poseStack);
+				// Стрелка мечется вокруг центра манометра.
+				poseStack.translate(-0.26F, 0.575F, 0.0F);
+				poseStack.mulPose(Axis.ZP.rotationDegrees(-40.0F + Mth.sin(time * 0.3F) * 25.0F + Mth.sin(time * 2.1F) * 5.0F));
+				poseStack.translate(0.26F, -0.575F, 0.0F);
+			}
+			// Капля падает из трубки в банку.
+			case "drop" -> {
+				float fall = (time % 20.0F) / 20.0F;
+				poseStack.translate(0.0F, -0.17F * fall * fall, 0.0F);
+			}
+			default -> { }
+		}
+	}
+
+	private static void shake(float time, PoseStack poseStack) {
+		poseStack.translate(Mth.sin(time * 1.9F) * 0.006F, Math.abs(Mth.sin(time * 1.3F)) * 0.006F, 0.0F);
+	}
+
 	@Override
 	public void submit(LightableRenderState state, PoseStack poseStack, SubmitNodeCollector collector,
 			CameraRenderState camera) {
 		poseStack.pushPose();
 		poseStack.mulPose(Axis.YP.rotationDegrees(-state.yRot));
+		poseStack.scale(scale, scale, scale);
 		for (String part : model.partNames()) {
 			boolean fire = part.equals("fire");
-			if (fire && !state.lit) {
+			// Огонь и капли видны только после поджига.
+			if ((fire || part.equals("drop")) && !state.lit) {
 				continue;
 			}
 			int light = fire ? FULL_BRIGHT : state.lightCoords;
 			poseStack.pushPose();
-			if (fire) {
-				// Пламя слегка дрожит.
-				float flicker = 1.0F + Mth.sin(state.ageInTicks * 0.9F) * 0.04F;
-				poseStack.translate(0.0F, 0.2F * (1.0F - flicker), 0.0F);
-				poseStack.scale(1.0F, flicker, 1.0F);
+			if (state.lit) {
+				animate(part, state.ageInTicks, poseStack);
 			}
 			collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TEXTURE),
 					(pose, consumer) -> model.render(part, pose, consumer, light, OverlayTexture.NO_OVERLAY));

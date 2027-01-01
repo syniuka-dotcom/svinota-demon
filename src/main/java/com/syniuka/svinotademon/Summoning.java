@@ -48,7 +48,7 @@ public final class Summoning {
 
 		ServerLevel level = player.level();
 		Vec3 forward = Vec3.directionFromRotation(0.0F, player.getYRot());
-		BlockPos target = BlockPos.containing(player.position().add(forward.scale(2.0)));
+		BlockPos target = BlockPos.containing(player.position().add(forward.scale(3.0)));
 		for (int dy = 1; dy >= -3; dy--) {
 			BlockPos pos = target.above(dy);
 			Vec3 spot = Vec3.atBottomCenterOf(pos);

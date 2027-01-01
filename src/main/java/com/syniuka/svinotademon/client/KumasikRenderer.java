@@ -17,12 +17,13 @@ public class KumasikRenderer extends EntityRenderer<KumasikEntity, KumasikRender
 	private static final Identifier TEXTURE =
 			Identifier.fromNamespaceAndPath(SvinotaDemon.MOD_ID, "textures/entity/white.png");
 	private static final float NECK_HEIGHT = 1.52F;
+	private static final float SCALE = 1.3F;
 
 	private final TriangleModel model = TriangleModel.load("/assets/svinotademon/models/kumasik.tris");
 
 	public KumasikRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		shadowRadius = 0.5F;
+		shadowRadius = 0.65F;
 	}
 
 	@Override
@@ -81,6 +82,7 @@ public class KumasikRenderer extends EntityRenderer<KumasikEntity, KumasikRender
 
 		poseStack.pushPose();
 		poseStack.mulPose(Axis.YP.rotationDegrees(-state.bodyRot));
+		poseStack.scale(SCALE, SCALE, SCALE);
 		for (String part : model.partNames()) {
 			poseStack.pushPose();
 			animate(part, state, poseStack);

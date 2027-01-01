@@ -25,14 +25,14 @@ public final class ModContent {
 
 	public static final EntityType<KumasikEntity> KUMASIK = Registry.register(
 			BuiltInRegistries.ENTITY_TYPE, KUMASIK_KEY,
-			EntityType.Builder.of(KumasikEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).build(KUMASIK_KEY));
+			EntityType.Builder.of(KumasikEntity::new, MobCategory.MISC).sized(0.8F, 2.55F).build(KUMASIK_KEY));
 
 	public static final Item KUMASIK_SPAWN_EGG = Registry.register(
 			BuiltInRegistries.ITEM, KUMASIK_EGG_KEY,
 			new SpawnEggItem(new Item.Properties().spawnEgg(KUMASIK).setId(KUMASIK_EGG_KEY)));
 
-	public static final EntityType<LightableEntity> MANGAL = lightable("mangal", 1.0F, 0.8F);
-	public static final EntityType<LightableEntity> KAPA = lightable("kapa", 1.0F, 1.3F);
+	public static final EntityType<LightableEntity> MANGAL = lightable("mangal", 2.0F, 1.4F);
+	public static final EntityType<LightableEntity> KAPA = lightable("kapa", 2.0F, 2.5F);
 
 	private static final ResourceKey<Item> MATCHES_KEY = ResourceKey.create(Registries.ITEM, id("matches"));
 	public static final Item MATCHES = Registry.register(BuiltInRegistries.ITEM, MATCHES_KEY,

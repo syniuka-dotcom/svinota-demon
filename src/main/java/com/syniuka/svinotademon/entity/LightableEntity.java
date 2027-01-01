@@ -1,6 +1,7 @@
 package com.syniuka.svinotademon.entity;
 
 import com.syniuka.svinotademon.Matches;
+import com.syniuka.svinotademon.ModContent;
 import java.util.UUID;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.ParticleTypes;
@@ -99,6 +100,16 @@ public class LightableEntity extends Entity {
 			double z = getZ() + (random.nextDouble() - 0.5) * 0.3;
 			if (random.nextInt(4) == 0) {
 				level().addParticle(ParticleTypes.SMOKE, x, getY() + getBbHeight(), z, 0.0, 0.03, 0.0);
+			}
+			if (getType() == ModContent.KAPA) {
+				// Пар из крышки и бульканье.
+				if (random.nextInt(5) == 0) {
+					level().addParticle(ParticleTypes.CLOUD, getX(), getY() + 2.4, getZ(), 0.0, 0.04, 0.0);
+				}
+				if (random.nextInt(25) == 0) {
+					level().playLocalSound(getX(), getY(), getZ(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT,
+							SoundSource.BLOCKS, 0.8F, 0.8F, false);
+				}
 			}
 			if (random.nextInt(60) == 0) {
 				level().playLocalSound(getX(), getY(), getZ(), SoundEvents.CAMPFIRE_CRACKLE,
