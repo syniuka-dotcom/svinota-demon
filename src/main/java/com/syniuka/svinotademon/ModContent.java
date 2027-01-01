@@ -81,7 +81,7 @@ public final class ModContent {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("tractor"));
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
 				EntityType.Builder.<TractorEntity>of(TractorEntity::new, MobCategory.MISC)
-						.sized(2.2F, 3.0F).noSave().build(key));
+						.sized(2.2F, 3.0F).noSave().updateInterval(1).build(key));
 	}
 
 	private static Item egg(String name, EntityType<? extends Mob> type) {
