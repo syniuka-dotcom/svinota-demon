@@ -23,5 +23,58 @@
 		"sounds": [
 			"svinotademon:kumasik/4"
 		]
+	},
+	"disketych.line0": {
+		"sounds": [
+			"svinotademon:disketych/0"
+		]
+	},
+	"disketych.line1": {
+		"sounds": [
+			"svinotademon:disketych/1"
+		]
+	},
+	"disketych.line2": {
+		"sounds": [
+			"svinotademon:disketych/2"
+		]
+	},
+	"disketych.line3": {
+		"sounds": [
+			"svinotademon:disketych/3"
+		]
+	},
+	"disketych.line4": {
+		"sounds": [
+			"svinotademon:disketych/4"
+		]
+	},
+	"driver.line0": {
+		"sounds": [
+			"svinotademon:driver/0"
+		]
+	},
+	"driver.line1": {
+		"sounds": [
+			"svinotademon:driver/1"
+		]
+	},
+	"driver.line2": {
+		"sounds": [
+			"svinotademon:driver/2"
+		]
+	},
+	"driver.line3": {
+		"sounds": [
+			"svinotademon:driver/3"
+		]
+	},
+	"music.kobanchik": {
+		"sounds": [
+			{
+				"name": "svinotademon:music/kobanchik",
+				"stream": true
+			}
+		]
 	}
 }

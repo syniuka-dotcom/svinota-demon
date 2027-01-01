@@ -2,6 +2,10 @@ package com.syniuka.svinotademon;
 
 import com.syniuka.svinotademon.entity.KumasikEntity;
 import com.syniuka.svinotademon.entity.LightableEntity;
+import com.syniuka.svinotademon.entity.DisketychEntity;
+import com.syniuka.svinotademon.entity.DriverEntity;
+import com.syniuka.svinotademon.entity.KabanchikEntity;
+import com.syniuka.svinotademon.entity.TractorEntity;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -13,6 +17,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
@@ -45,6 +50,46 @@ public final class ModContent {
 						.sized(width, height).build(key));
 	}
 
+	public static final EntityType<DisketychEntity> DISKETYCH = npc("disketych", DisketychEntity::new, 1.4F, 1.6F);
+	public static final EntityType<KabanchikEntity> KABANCHIK = npc("kabanchik", KabanchikEntity::new, 1.1F, 1.2F);
+	public static final EntityType<DriverEntity> DRIVER = npc("driver", DriverEntity::new, 0.8F, 2.55F);
+	public static final EntityType<TractorEntity> TRACTOR = tractor();
+
+	public static final Item DISKETYCH_SPAWN_EGG = egg("disketych_spawn_egg", DISKETYCH);
+	public static final Item KABANCHIK_SPAWN_EGG = egg("kabanchik_spawn_egg", KABANCHIK);
+	public static final Item DRIVER_SPAWN_EGG = egg("driver_spawn_egg", DRIVER);
+
+	private static final ResourceKey<Item> DISC_KEY = ResourceKey.create(Registries.ITEM, id("kobanchik_disc"));
+	public static final Item KOBANCHIK_DISC = Registry.register(BuiltInRegistries.ITEM, DISC_KEY,
+			new Item(new Item.Properties().stacksTo(1)
+					.jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("kobanchik")))
+					.setId(DISC_KEY)));
+
+	static {
+		Identifier music = id("music.kobanchik");
+		Registry.register(BuiltInRegistries.SOUND_EVENT, music, SoundEvent.createVariableRangeEvent(music));
+	}
+
+	private static <T extends Mob> EntityType<T> npc(String name, EntityType.EntityFactory<T> factory,
+			float width, float height) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(name));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+				EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).build(key));
+	}
+
+	private static EntityType<TractorEntity> tractor() {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id("tractor"));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+				EntityType.Builder.<TractorEntity>of(TractorEntity::new, MobCategory.MISC)
+						.sized(2.2F, 3.0F).noSave().build(key));
+	}
+
+	private static Item egg(String name, EntityType<? extends Mob> type) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id(name));
+		return Registry.register(BuiltInRegistries.ITEM, key,
+				new SpawnEggItem(new Item.Properties().spawnEgg(type).setId(key)));
+	}
+
 	public static final SoundEvent[] KUMASIK_LINES = new SoundEvent[5];
 
 	static {
@@ -61,7 +106,16 @@ public final class ModContent {
 
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(KUMASIK, Mob.createMobAttributes());
+		FabricDefaultAttributeRegistry.register(DISKETYCH, Mob.createMobAttributes());
+		FabricDefaultAttributeRegistry.register(KABANCHIK,
+				Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.27));
+		FabricDefaultAttributeRegistry.register(DRIVER, Mob.createMobAttributes());
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
-				.register(entries -> entries.accept(KUMASIK_SPAWN_EGG));
+				.register(entries -> {
+					entries.accept(KUMASIK_SPAWN_EGG);
+					entries.accept(DISKETYCH_SPAWN_EGG);
+					entries.accept(KABANCHIK_SPAWN_EGG);
+					entries.accept(DRIVER_SPAWN_EGG);
+				});
 	}
 }

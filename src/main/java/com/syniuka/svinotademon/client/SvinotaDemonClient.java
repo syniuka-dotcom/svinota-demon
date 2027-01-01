@@ -10,6 +10,10 @@ public class SvinotaDemonClient implements ClientModInitializer {
 		EntityRenderers.register(ModContent.KUMASIK, KumasikRenderer::new);
 		EntityRenderers.register(ModContent.MANGAL, context -> new LightableRenderer(context, "mangal", 1.8F));
 		EntityRenderers.register(ModContent.KAPA, context -> new LightableRenderer(context, "kapa", 1.7F));
+		EntityRenderers.register(ModContent.DISKETYCH, DisketychRenderer::new);
+		EntityRenderers.register(ModContent.KABANCHIK, KabanchikRenderer::new);
+		EntityRenderers.register(ModContent.DRIVER, DriverRenderer::new);
+		EntityRenderers.register(ModContent.TRACTOR, TractorRenderer::new);
 		ItemButtons.register();
 	}
 }

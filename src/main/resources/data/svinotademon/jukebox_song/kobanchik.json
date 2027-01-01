@@ -1,0 +1,6 @@
+{
+	"comparator_output": 5,
+	"description": { "translate": "jukebox_song.svinotademon.kobanchik" },
+	"length_in_seconds": 203,
+	"sound_event": "svinotademon:music.kobanchik"
+}

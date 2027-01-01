@@ -153,15 +153,15 @@ for p_ in parts: parts[p_]=[(a_,b_,c_,col) for a_,b_,c_,col in parts[p_]]
     env={}; exec(k,env)
     for name,v in env['parts'].items(): parts.setdefault(name,[]).extend(v)
 
-def wheel(x,y,z,r,w):
+def wheel(x,y,z,r,w,part):
     for rr,ww,col in ((r,w,TIRE),(r*.58,w+.03,RIM),(r*.22,w+.06,BLUE)):
-        tube('w',[(x-ww/2,y,z,rr),(x+ww/2,y,z,rr)],col,22,1)
+        tube(part,[(x-ww/2,y,z,rr),(x+ww/2,y,z,rr)],col,22,1)
     for t in np.arange(16)/16*2*np.pi:
-        tube('w',[(x-w/2,y+r*np.sin(t),z+r*np.cos(t),.028),(x+w/2,y+r*np.sin(t+.12),z+r*np.cos(t+.12),.028)],TIRE,5,1)
+        tube(part,[(x-w/2,y+r*np.sin(t),z+r*np.cos(t),.028),(x+w/2,y+r*np.sin(t+.12),z+r*np.cos(t+.12),.028)],TIRE,5,1)
 
 def build_tractor():
     for s in (-1,1):
-        wheel(s*.72,.62,-.55,.60,.32); wheel(s*.55,.34,.85,.32,.22)
+        wheel(s*.72,.62,-.55,.60,.32,'wheel_rear'); wheel(s*.55,.34,.85,.32,.22,'wheel_front')
         box('w',(s*.62,1.28,-.55),(.46,.09,.80),BLUE)
     box('w',(0,.60,.05),(.62,.34,2.0),BLUED); box('w',(0,.96,.62),(.66,.44,1.02),BLUE)
     box('w',(0,.96,1.14),(.56,.34,.04),TIRE)
