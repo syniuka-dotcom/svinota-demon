@@ -19,8 +19,16 @@ public class StaticModelRenderer<T extends Entity> extends EntityRenderer<T, Tra
 
 	private final TriangleModel model;
 
+	/** Насколько модель поднимается при дыхании; 0 для неживых вещей. */
+	private final float breath;
+
 	public StaticModelRenderer(EntityRendererProvider.Context context, String name) {
+		this(context, name, 0.0F);
+	}
+
+	public StaticModelRenderer(EntityRendererProvider.Context context, String name, float breath) {
 		super(context);
+		this.breath = breath;
 		model = name == null ? null : TriangleModel.load("/assets/svinotademon/models/" + name + ".tris");
 	}
 
@@ -42,6 +50,9 @@ public class StaticModelRenderer<T extends Entity> extends EntityRenderer<T, Tra
 			int light = state.lightCoords;
 			poseStack.pushPose();
 			poseStack.mulPose(Axis.YP.rotationDegrees(-state.yRot));
+			if (breath > 0.0F) {
+				poseStack.scale(1.0F, 1.0F + breath * (float) Math.sin(state.ageInTicks * 0.08F), 1.0F);
+			}
 			for (String part : model.partNames()) {
 				collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TEXTURE),
 						(pose, consumer) -> model.render(part, pose, consumer, light, OverlayTexture.NO_OVERLAY));

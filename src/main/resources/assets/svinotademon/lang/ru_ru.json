@@ -37,5 +37,9 @@
 	"block.svinotademon.tall_wheat": "Высокая пшеница",
 	"item.svinotademon.shampur": "Шампур",
 	"entity.svinotademon.bus_stop": "Автобусная остановка",
-	"entity.svinotademon.bench": "Лавочка"
+	"entity.svinotademon.bench": "Лавочка",
+  "entity.svinotademon.house": "Хата Кумасика",
+  "entity.svinotademon.pigsty": "Свинарник",
+  "entity.svinotademon.cellar": "Погреб",
+  "entity.svinotademon.svinota": "Свинота"
 }

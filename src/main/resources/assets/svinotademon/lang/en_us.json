@@ -37,5 +37,9 @@
 	"block.svinotademon.tall_wheat": "Tall Wheat",
 	"item.svinotademon.shampur": "Skewer",
 	"entity.svinotademon.bus_stop": "Bus Stop",
-	"entity.svinotademon.bench": "Bench"
+	"entity.svinotademon.bench": "Bench",
+  "entity.svinotademon.house": "Kumasik's house",
+  "entity.svinotademon.pigsty": "Pigsty",
+  "entity.svinotademon.cellar": "Cellar",
+  "entity.svinotademon.svinota": "Svinota"
 }

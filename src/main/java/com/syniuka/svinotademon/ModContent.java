@@ -102,6 +102,19 @@ public final class ModContent {
 	public static final EntityType<BusStopEntity> BUS_STOP = prop("bus_stop", BusStopEntity::new, 6.0F, 3.4F);
 	public static final EntityType<BenchEntity> BENCH = prop("bench", BenchEntity::new, 1.4F, 0.6F);
 
+	// Хата, свинарник, погреб и Свинота: неподвижные модели, eyeHeight выбирает, откуда брать освещение.
+	public static final EntityType<BusStopEntity> HOUSE = scenery("house", 12.0F, 8.0F, 2.5F);
+	public static final EntityType<BusStopEntity> PIGSTY = scenery("pigsty", 15.0F, 2.5F, 2.0F);
+	public static final EntityType<BusStopEntity> CELLAR = scenery("cellar", 8.0F, 3.0F, 1.5F);
+	public static final EntityType<BusStopEntity> SVINOTA = scenery("svinota", 6.0F, 3.0F, 2.5F);
+
+	private static EntityType<BusStopEntity> scenery(String name, float width, float height, float eyes) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(name));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+				EntityType.Builder.<BusStopEntity>of(BusStopEntity::new, MobCategory.MISC)
+						.sized(width, height).eyeHeight(eyes).build(key));
+	}
+
 	private static final ResourceKey<Item> SHAMPUR_KEY = ResourceKey.create(Registries.ITEM, id("shampur"));
 	public static final Item SHAMPUR = Registry.register(BuiltInRegistries.ITEM, SHAMPUR_KEY,
 			new ShampurItem(new Item.Properties().sword(ToolMaterial.IRON, 3.0F, -2.4F).setId(SHAMPUR_KEY)));
