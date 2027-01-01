@@ -75,14 +75,21 @@ for i,(k,c) in enumerate(COLORS.items()):
     d.rectangle((i*3,0,i*3+2,2),fill=c+(255,)); uv[k]=[i*3+.5,.5,i*3+2.5,2.5]
 pal.save(A+'textures/item/shampur.png')
 els=[]
-def el(x0,y0,z0,x1,y1,z1,k):
-    els.append({"from":[x0,y0,z0],"to":[x1,y1,z1],"faces":{f:{"uv":uv[k],"texture":"#p"} for f in ('north','south','east','west','up','down')}})
-# кольцо на конце
-el(6,-15,7.5,7,-11,8.5,'brass'); el(9,-15,7.5,10,-11,8.5,'brass'); el(7,-15,7.5,9,-14,8.5,'brass'); el(7,-12,7.5,9,-11,8.5,'brass')
-for i in range(6): el(6.9,-11+i*2,6.9,9.1,-9+i*2,9.1,'wood' if i%2==0 else 'wood2')
-el(5.5,1,6.5,10.5,2.4,9.5,'brass')
-el(7.3,2.4,7.6,8.7,27,8.4,'steel'); el(7.8,2.4,7.45,8.2,27,8.55,'edge')
-el(7.5,27,7.7,8.5,29.5,8.3,'steel'); el(7.75,29.5,7.8,8.25,31.5,8.2,'edge')
+def el(x0,y0,z0,x1,y1,z1,k,turn=0):
+    e={"from":[x0,y0,z0],"to":[x1,y1,z1],"faces":{f:{"uv":uv[k],"texture":"#p"} for f in ('north','south','east','west','up','down')}}
+    if turn: e["rotation"]={"origin":[8,(y0+y1)/2,8],"axis":"y","angle":turn}
+    els.append(e)
+# проволочное кольцо вместо рукояти
+for x0,y0,x1,y1 in ((7,-15.6,9,-15),(6,-15,7,-14.4),(9,-15,10,-14.4),(5.4,-14.4,6,-11.6),(10,-14.4,10.6,-11.6),
+                    (6,-11.6,7,-11),(9,-11.6,10,-11),(7,-11,9,-10.4)):
+    el(x0,y0,7.7,x1,y1,8.3,'steel')
+el(7.6,-10.4,7.7,8.4,-8,8.3,'steel')
+# витая шейка
+for i in range(12):
+    el(7.25,-8+i*.9,7.8,8.75,-8+(i+1)*.9,8.2,'edge' if i%2 else 'steel',(0,45,0,-45)[i%4])
+# длинный тонкий плоский прут и скошенное остриё
+el(7.45,2.8,7.8,8.55,28,8.2,'steel'); el(7.85,2.8,7.77,8.15,28,8.23,'edge')
+el(7.45,28,7.8,8.25,29.4,8.2,'steel'); el(7.45,29.4,7.82,7.95,30.8,8.18,'edge'); el(7.45,30.8,7.85,7.7,32,8.15,'edge')
 def disp(third,first,thirdT,firstT):
     t={"rotation":third,"translation":thirdT,"scale":[.9,.9,.9]}; f={"rotation":first,"translation":firstT,"scale":[.8,.8,.8]}
     return {"thirdperson_righthand":t,"thirdperson_lefthand":t,"firstperson_righthand":f,"firstperson_lefthand":f,
@@ -90,10 +97,10 @@ def disp(third,first,thirdT,firstT):
             "ground":{"rotation":[0,0,90],"translation":[0,2,0],"scale":[.6,.6,.6]},
             "fixed":{"rotation":[0,0,-45],"scale":[.5,.5,.5]}}
 model={"textures":{"p":"svinotademon:item/shampur","particle":"svinotademon:item/shampur"},"gui_light":"front","elements":els,
-       "display":disp([-60,0,0],[-20,0,8],[0,7,1],[0,5,0])}
+       "display":disp([-60,0,0],[-20,0,8],[0,3,-6.5],[0,6.5,-3])}
 json.dump(model,open(A+'models/item/shampur.json','w'))
 # выставленный вперёд, как копьё
-json.dump({"parent":"svinotademon:item/shampur","display":disp([0,0,0],[-85,0,0],[0,2,-4],[-3,3,-3])},open(A+'models/item/shampur_braced.json','w'))
+json.dump({"parent":"svinotademon:item/shampur","display":disp([0,0,0],[-85,0,0],[0,7.5,1.5],[-1,-0.5,-7])},open(A+'models/item/shampur_braced.json','w'))
 json.dump({"model":{"type":"minecraft:condition","property":"minecraft:using_item",
   "on_true":{"type":"minecraft:model","model":"svinotademon:item/shampur_braced"},
   "on_false":{"type":"minecraft:model","model":"svinotademon:item/shampur"}}},open(A+'items/shampur.json','w'))
